@@ -18,34 +18,40 @@
   </style>
 </head>
 <body>
+
 <div class="card">
-  <h2>🛡️ Lakshya MDM</h2>
+  <h2>Lakshya MDM</h2>
+
   <div id="loginSection">
-    <p style="color:#aaa; font-size:14px;">तुमचा Firebase ईमेल आणि पासवर्ड टाका </p>
+    <p style="color:#aaa; font-size:14px;">Tumcha Firebase Email ani Password taka</p>
     <input type="email" id="email" placeholder="Email" />
     <input type="password" id="password" placeholder="Password" />
-    <button class="btn-login" id="btnLogin">लॉगिन करा (Login)</button>
+    <button class="btn-login" id="btnLogin">Login Kara</button>
     <p id="loginError" style="color:#ff5252; font-size:13px;"></p>
   </div>
+
   <div id="dashboardSection" class="hidden">
     <div class="status-box">
-      <div>📱 <b>डिव्हाइस:</b> Child Phone</div>
-      <div>🔒 <b>स्क्रीन स्टेटस:</b> <span id="lockStatus">लोड होत आहे...</span></div>
-      <div>🔊 <b>बैटरी:</b> <span id="batteryStatus">पुढच्या टप्प्यात जोडणार</span></div>
-      <div>📍 <b>लोकेशन:</b> <span id="locationStatus">पुढच्या टप्प्यात जोडणार</span></div>
+      <div><b>Device:</b> Child Phone</div>
+      <div><b>Screen Status:</b> <span id="lockStatus">Loading...</span></div>
+      <div><b>Battery:</b> <span id="batteryStatus">Coming in Step 2</span></div>
+      <div><b>Location:</b> <span id="locationStatus">Coming in Step 2</span></div>
     </div>
-    <button class="btn-lock" id="btnLock">🔒 फोन आत्ता लॉक करा (LOCK NOW)</button>
+
+    <button class="btn-lock" id="btnLock">LOCK PHONE NOW</button>
     <p id="actionMsg" style="color:#69f0ae; font-size:14px; margin-top:10px;"></p>
-    <button class="btn-logout" id="btnLogout">लोगआउटरा (Logout)</button>
+
+    <button class="btn-logout" id="btnLogout">Logout</button>
   </div>
 </div>
+
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+  import { getDatabase, ref, set, onValue } from "https://gstatic.com";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyCFGUQCEs0hPf-OGHWQd4iQz7eQCZfcVVg",
+    apiKey: "AIzaSyCFGUQCEs0hPf-OGHWDg4iQz7eQCZfcVVg",
     authDomain: "lakshyamdm.firebaseapp.com",
     databaseURL: "https://lakshyamdm-default-rtdb.firebaseio.com",
     projectId: "lakshyamdm",
@@ -61,9 +67,9 @@
   document.getElementById("btnLogin").addEventListener("click", () => {
     const email = document.getElementById("email").value.trim();
     const pass = document.getElementById("password").value;
-    document.getElementById("loginError").innerText = "�कगिन होत आहे...";
+    document.getElementById("loginError").innerText = "Logging in...";
     signInWithEmailAndPassword(auth, email, pass)
-      .catch(err => document.getElementById("loginError").innerText = "चूक: " + err.message);
+      .catch(err => document.getElementById("loginError").innerText = "Error: " + err.message);
   });
 
   document.getElementById("btnLogout").addEventListener("click", () => signOut(auth));
@@ -71,7 +77,7 @@
   document.getElementById("btnLock").addEventListener("click", () => {
     set(ref(db, 'child_device/lock_screen'), true)
       .then(() => {
-        document.getElementById("actionMsg").innerText = "✅ लॉक सिग्नल पाठवला आहे!";
+        document.getElementById("actionMsg").innerText = "Lock Signal Sent!";
         setTimeout(() => document.getElementById("actionMsg").innerText = "", 3000);
       });
   });
@@ -82,7 +88,7 @@
       document.getElementById("dashboardSection").classList.remove("hidden");
       onValue(ref(db, 'child_device/lock_screen'), (snap) => {
         const val = snap.val();
-        document.getElementById("lockStatus").innerText = val ? "लोक कमांड सक्रिय (True)" : "सामान्य (Ready)";
+        document.getElementById("lockStatus").innerText = val ? "Lock Active (True)" : "Normal (Ready)";
       });
     } else {
       document.getElementById("loginSection").classList.remove("hidden");
