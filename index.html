@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lakshya MDM - Parent Control</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; }
+    .card { background: #1e1e1e; padding: 24px; border-radius: 16px; width: 100%; max-width: 380px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); text-align: center; }
+    h2 { margin-top: 0; color: #4fc3f7; }
+    input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #333; background: #2c2c2c; color: #fff; box-sizing: border-box; font-size: 16px; }
+    button { width: 100%; padding: 14px; margin-top: 12px; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    .btn-login { background: #2196f3; color: white; }
+    .btn-lock { background: #e53935; color: white; font-size: 18px; padding: 18px; }
+    .btn-logout { background: #424242; color: #ccc; margin-top: 24px; font-size: 14px; }
+    .status-box { background: #262626; padding: 12px; border-radius: 10px; margin: 16px 0; text-align: left; font-size: 14px; line-height: 1.8; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🛡️ Lakshya MDM</h2>
+
+  <!-- लॉगिन विभाग -->
+  <div id="loginSection">
+    <p style="color:#aaa; font-size:14px;">तुमचा Firebase ईमेल आणि पासवर्ड टाका</p>
+    <input type="email" id="email" placeholder="Email (उदा. bhavesh@...)" />
+    <input type="password" id="password" placeholder="Password" />
+    <button class="btn-login" onclick="login()">लॉगिन करा (Login)</button>
+    <p id="loginError" style="color:#ff5252; font-size:13px;"></p>
+  </div>
+
+  <!-- मुख्य कंट्रोल डॅशबोर्ड -->
+  <div id="dashboardSection" class="hidden">
+    <div class="status-box">
+      <div>📱 <b>डिव्हाइस:</b> Child Phone</div>
+      <div>🔒 <b>स्क्रीन स्टेटस:</b> <span id="lockStatus">लोड होत आहे...</span></div>
+      <div>🔋 <b>बॅटरी:</b> <span id="batteryStatus">पुढच्या टप्प्यात जोडणार</span></div>
+      <div>📍 <b>लोकेशन:</b> <span id="locationStatus">पुढच्या टप्प्यात जोडणार</span></div>
+    </div>
+
+    <button class="btn-lock" onclick="lockPhoneNow()">🔒 फोन आत्ता लॉक करा (LOCK NOW)</button>
+    <p id="actionMsg" style="color:#69f0ae; font-size:14px; margin-top:10px;"></p>
+
+    <button class="btn-logout" onclick="logout()">लॉगआउट करा (Logout)</button>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+  import { getDatabase, ref, set, onValue } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCFGUQCEs0hPf-OGHWQg4iQz7eQCZfcVVg",
+    authDomain: "://firebaseapp.com",
+    databaseURL: "https://lakshyamdm-default-rtdb.firebaseio.com",
+    projectId: "lakshyamdm",
+    storageBucket: "lakshyamdm.firebasestorage.app",
+    messagingSenderId: "941369323280",
+    appId: "1:941369323280:web:67a75ed3dcbad6a668ff95"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  window.login = () => {
+    const email = document.getElementById("email").value;
+    const pass = document.getElementById("password").value;
+    signInWithEmailAndPassword(auth, email, pass)
+      .catch(err => document.getElementById("loginError").innerText = "चूक: " + err.message);
+  };
+
+  window.logout = () => signOut(auth);
+
+  window.lockPhoneNow = () => {
+    set(ref(db, 'child_device/lock_screen'), true)
+      .then(() => {
+        document.getElementById("actionMsg").innerText = "✅ लॉक सिग्नल पाठवला आहे!";
+        setTimeout(() => document.getElementById("actionMsg").innerText = "", 3000);
+      });
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("dashboardSection").classList.remove("hidden");
+      onValue(ref(db, 'child_device/lock_screen'), (snap) => {
+        const val = snap.val();
+        document.getElementById("lockStatus").innerText = val ? "लॉक कमांड सक्रिय (True)" : "सामान्य (Ready)";
+      });
+    } else {
+      document.getElementById("loginSection").classList.remove("hidden");
+      document.getElementById("dashboardSection").classList.add("hidden");
+    }
+  });
+</script>
+</body>
+</html>
