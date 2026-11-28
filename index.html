@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lakshya MDM - Parent Control</title>
+  <title>Lakshya MDM - Parent Control (Step 2)</title>
   <style>
     body { font-family: Arial, sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; }
     .card { background: #1e1e1e; padding: 24px; border-radius: 16px; width: 100%; max-width: 380px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); text-align: center; }
@@ -11,15 +11,19 @@
     input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #333; background: #2c2c2c; color: #fff; box-sizing: border-box; font-size: 16px; }
     button { width: 100%; padding: 14px; margin-top: 12px; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; }
     .btn-login { background: #2196f3; color: white; }
-    .btn-lock { background: #e53935; color: white; font-size: 18px; padding: 18px; }
+    .btn-lock { background: #e53935; color: white; font-size: 17px; padding: 16px; }
+    .btn-unlock { background: #43a047; color: white; font-size: 17px; padding: 16px; }
     .btn-logout { background: #424242; color: #ccc; margin-top: 24px; font-size: 14px; }
-    .status-box { background: #262626; padding: 12px; border-radius: 10px; margin: 16px 0; text-align: left; font-size: 14px; line-height: 1.8; }
+    .status-box { background: #262626; padding: 14px; border-radius: 10px; margin: 16px 0; text-align: left; font-size: 14px; line-height: 2; }
+    .map-link { color: #4fc3f7; text-decoration: none; font-weight: bold; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="card">
     <h2>Lakshya MDM</h2>
+
+    <!-- Login Section -->
     <div id="loginSection">
       <p style="color:#aaa; font-size:14px;">Tumcha Firebase Email ani Password taka</p>
       <input type="email" id="email" placeholder="Email" />
@@ -28,24 +32,27 @@
       <p id="loginError" style="color:#ff5252; font-size:13px;"></p>
     </div>
 
+    <!-- Dashboard Section -->
     <div id="dashboardSection" class="hidden">
       <div class="status-box">
         <div><b>Device:</b> Child Phone</div>
         <div><b>Screen Status:</b> <span id="lockStatus">Loading...</span></div>
-        <div><b>Battery:</b> <span id="batteryStatus">Coming in Step 2</span></div>
-        <div><b>Location:</b> <span id="locationStatus">Coming in Step 2</span></div>
+        <div><b>Battery:</b> <span id="batteryStatus">Waiting for data...</span></div>
+        <div><b>Location:</b> <span id="locationStatus">Waiting for data...</span></div>
       </div>
+
       <button class="btn-lock" id="btnLock">LOCK PHONE NOW</button>
+      <button class="btn-unlock" id="btnUnlock">UNLOCK PHONE</button>
       <p id="actionMsg" style="color:#69f0ae; font-size:14px; margin-top:10px;"></p>
+
       <button class="btn-logout" id="btnLogout">Logout</button>
     </div>
   </div>
 
   <script type="module">
-        import { initializeApp } from "https://gstatic.com";
+    import { initializeApp } from "https://gstatic.com";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
-    import { getDatabase, ref, set, onValue } from "https://gstatic.com";
-    
+    import { getDatabase, ref, update, onValue } from "https://gstatic.com";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCFGUQCEs0hPf-OGHWDg4iQz7eQCZfcVVg",
@@ -61,31 +68,60 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    const showMsg = (text) => {
+      const msgEl = document.getElementById("actionMsg");
+      msgEl.innerText = text;
+      setTimeout(() => msgEl.innerText = "", 3000);
+    };
+
+    // Login
     document.getElementById("btnLogin").addEventListener("click", () => {
       const email = document.getElementById("email").value.trim();
       const pass = document.getElementById("password").value;
       document.getElementById("loginError").innerText = "Logging in...";
       signInWithEmailAndPassword(auth, email, pass)
+        .then(() => document.getElementById("loginError").innerText = "")
         .catch(err => document.getElementById("loginError").innerText = "Error: " + err.message);
     });
 
+    // Logout
     document.getElementById("btnLogout").addEventListener("click", () => signOut(auth));
 
+    // Lock Phone
     document.getElementById("btnLock").addEventListener("click", () => {
-      set(ref(db, 'child_device/lock_screen'), true)
-        .then(() => {
-          document.getElementById("actionMsg").innerText = "Lock Signal Sent!";
-          setTimeout(() => document.getElementById("actionMsg").innerText = "", 3000);
-        });
+      update(ref(db, 'child_device'), { lock_screen: true })
+        .then(() => showMsg("Lock Signal Sent!"));
     });
 
+    // Unlock Phone
+    document.getElementById("btnUnlock").addEventListener("click", () => {
+      update(ref(db, 'child_device'), { lock_screen: false })
+        .then(() => showMsg("Unlock Signal Sent!"));
+    });
+
+    // Auth & Realtime Data Listener
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById("loginSection").classList.add("hidden");
         document.getElementById("dashboardSection").classList.remove("hidden");
-        onValue(ref(db, 'child_device/lock_screen'), (snap) => {
-          const val = snap.val();
-          document.getElementById("lockStatus").innerText = val ? "Lock Active (True)" : "Normal (Ready)";
+
+        onValue(ref(db, 'child_device'), (snap) => {
+          const data = snap.val();
+          if (!data) return;
+
+          // 1. Lock Status
+          document.getElementById("lockStatus").innerText = data.lock_screen ? "Locked (Active)" : "Normal (Unlocked)";
+
+          // 2. Battery Status
+          if (data.battery !== undefined) {
+            document.getElementById("batteryStatus").innerText = data.battery + "%";
+          }
+
+          // 3. Location Status (Google Maps Link)
+          if (data.location && data.location.lat && data.location.lng) {
+            const mapUrl = `https://google.com{data.location.lat},${data.location.lng}`;
+            document.getElementById("locationStatus").innerHTML = `<a href="${mapUrl}" target="_blank" class="map-link">Open in Google Maps ↗</a>`;
+          }
         });
       } else {
         document.getElementById("loginSection").classList.remove("hidden");
