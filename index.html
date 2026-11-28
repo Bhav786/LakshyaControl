@@ -3,26 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lakshya MDM - All-in-One Parent Control</title>
+  <title>Lakshya MDM - Parent Control</title>
   <style>
     body { font-family: Arial, sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; margin: 0; padding: 16px; }
     .card { background: #1e1e1e; padding: 20px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); text-align: center; }
-    h2 { margin-top: 0; color: #4fc3f7; margin-bottom: 4px; }
-    .subtitle { color: #888; font-size: 12px; margin-bottom: 16px; }
+    h2 { margin-top: 0; color: #4fc3f7; }
     input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #333; background: #2c2c2c; color: #fff; box-sizing: border-box; font-size: 16px; }
     button { width: 100%; padding: 14px; margin-top: 10px; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; }
     .btn-login { background: #2196f3; color: white; }
-    .btn-lock { background: #e53935; color: white; font-size: 16px; }
-    .btn-ring { background: #fb8c00; color: white; font-size: 16px; }
-    .btn-logout { background: #333; color: #bbb; margin-top: 20px; font-size: 13px; padding: 10px; }
+    .btn-lock { background: #e53935; color: white; }
+    .btn-ring { background: #fb8c00; color: white; }
+    .btn-logout { background: #333; color: #bbb; margin-top: 20px; }
     .status-box { background: #262626; padding: 14px; border-radius: 12px; margin: 14px 0; text-align: left; font-size: 14px; line-height: 1.9; }
     .status-row { display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding: 4px 0; }
-    .status-row:last-child { border-bottom: none; }
-    .label { color: #aaa; }
-    .val { font-weight: bold; color: #fff; }
-    .map-link { color: #4fc3f7; text-decoration: none; font-weight: bold; }
-    .section-title { text-align: left; font-size: 14px; color: #4fc3f7; margin: 16px 0 6px 2px; font-weight: bold; }
-    .list-box { background: #262626; padding: 12px; border-radius: 12px; text-align: left; font-size: 13px; max-height: 180px; overflow-y: auto; line-height: 1.8; }
+    .list-box { background: #262626; padding: 12px; border-radius: 12px; text-align: left; font-size: 13px; max-height: 160px; overflow-y: auto; }
     .badge { background: #37474f; padding: 3px 8px; border-radius: 6px; display: inline-block; margin: 3px; font-size: 12px; }
     .hidden { display: none; }
   </style>
@@ -30,47 +24,42 @@
 <body>
   <div class="card">
     <h2>Lakshya MDM</h2>
-    <div class="subtitle">All-in-One Child Safety Dashboard</div>
 
-    <!-- Login Section -->
     <div id="loginSection">
       <p style="color:#aaa; font-size:14px;">तुमचा Firebase Email आणि Password टाका</p>
-      <input type="email" id="email" placeholder="Email" />
-      <input type="password" id="password" placeholder="Password" />
-      <button class="btn-login" id="btnLogin">Login करा</button>
-      <p id="loginError" style="color:#ff5252; font-size:13px;"></p>
+      <input type="email" id="email" value="bhaveshpakhar786@gmail.com" />
+      <input type="password" id="password" placeholder="Password टाका" />
+      <button type="button" class="btn-login" id="btnLogin">Login करा</button>
+      <p id="loginError" style="color:#ff5252; font-size:14px; margin-top:12px; font-weight:bold;"></p>
     </div>
 
-    <!-- Dashboard Section -->
     <div id="dashboardSection" class="hidden">
-      
-      <!-- Device Live Status -->
       <div class="status-box">
-        <div class="status-row"><span class="label">शेवटचे ऑनलाईन:</span> <span class="val" id="lastSeen">प्रतीक्षा करत आहे...</span></div>
-        <div class="status-row"><span class="label">बॅटरी व चार्जिंग:</span> <span class="val" id="batteryStatus">--</span></div>
-        <div class="status-row"><span class="label">इंटरनेट नेटवर्क:</span> <span class="val" id="networkStatus">--</span></div>
-        <div class="status-row"><span class="label">साउंड मोड:</span> <span class="val" id="soundStatus">--</span></div>
-        <div class="status-row"><span class="label">लाईव्ह लोकेशन:</span> <span class="val" id="locationStatus">--</span></div>
+        <div class="status-row"><span>शेवटचे ऑनलाईन:</span> <b id="lastSeen">--</b></div>
+        <div class="status-row"><span>बॅटरी व चार्जिंग:</span> <b id="batteryStatus">--</b></div>
+        <div class="status-row"><span>इंटरनेट:</span> <b id="networkStatus">--</b></div>
+        <div class="status-row"><span>साउंड मोड:</span> <b id="soundStatus">--</b></div>
+        <div class="status-row"><span>लोकेशन:</span> <b id="locationStatus">--</b></div>
       </div>
 
-      <!-- Control Buttons -->
-      <button class="btn-lock" id="btnLock">🔒 LOCK PHONE NOW (फोन लॉक करा)</button>
-      <button class="btn-ring" id="btnRing">🔔 RING LOUDLY (मोठ्याने सायरन वाजवा)</button>
-      <p id="actionMsg" style="color:#69f0ae; font-size:14px; margin:10px 0; font-weight:bold;"></p>
+      <button type="button" class="btn-lock" id="btnLock">🔒 LOCK PHONE NOW</button>
+      <button type="button" class="btn-ring" id="btnRing">🔔 RING LOUDLY</button>
+      <p id="actionMsg" style="color:#69f0ae; font-size:14px; margin:10px 0;"></p>
 
-      <!-- Today's App Usage -->
-      <div class="section-title">📊 आज सर्वाधिक वापरलेले अ‍ॅप्स (App Usage)</div>
-      <div class="list-box" id="usageBox">डेटा लोड होत आहे...</div>
+      <div style="text-align:left; color:#4fc3f7; font-size:14px; margin:12px 0 4px;">📊 App Usage</div>
+      <div class="list-box" id="usageBox">लोड होत आहे...</div>
 
-      <!-- Installed Apps -->
-      <div class="section-title">📱 फोनमधील इन्स्टॉल अ‍ॅप्स (<span id="appCount">0</span>)</div>
-      <div class="list-box" id="installedBox">डेटा लोड होत आहे...</div>
+      <div style="text-align:left; color:#4fc3f7; font-size:14px; margin:12px 0 4px;">📱 Installed Apps (<span id="appCount">0</span>)</div>
+      <div class="list-box" id="installedBox">लोड होत आहे...</div>
 
-      <button class="btn-logout" id="btnLogout">Logout</button>
+      <button type="button" class="btn-logout" id="btnLogout">Logout</button>
     </div>
   </div>
 
   <script type="module">
+    const errBox = document.getElementById("loginError");
+    window.onerror = function(msg) { errBox.innerText = "Script Error: " + msg; };
+
     import { initializeApp } from "https://gstatic.com";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
     import { getDatabase, ref, update, onValue } from "https://gstatic.com";
@@ -89,38 +78,35 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
-    const showMsg = (text) => {
-      const msgEl = document.getElementById("actionMsg");
-      msgEl.innerText = text;
-      setTimeout(() => msgEl.innerText = "", 4000);
-    };
-
-    // Login
-    document.getElementById("btnLogin").addEventListener("click", () => {
+    document.getElementById("btnLogin").addEventListener("click", async () => {
       const email = document.getElementById("email").value.trim();
       const pass = document.getElementById("password").value;
-      document.getElementById("loginError").innerText = "Logging in...";
-      signInWithEmailAndPassword(auth, email, pass)
-        .then(() => document.getElementById("loginError").innerText = "")
-        .catch(err => document.getElementById("loginError").innerText = "Error: " + err.message);
+      if (!email || !pass) {
+        errBox.innerText = "कृपया Email आणि Password दोन्ही भरा!";
+        return;
+      }
+      errBox.style.color = "#4fc3f7";
+      errBox.innerText = "Firebase शी जोडले जात आहे...";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        errBox.innerText = "";
+      } catch (err) {
+        errBox.style.color = "#ff5252";
+        errBox.innerText = "Error (" + err.code + "): " + err.message;
+        alert("Login Error: " + err.code + "\n" + err.message);
+      }
     });
 
-    // Logout
     document.getElementById("btnLogout").addEventListener("click", () => signOut(auth));
 
-    // Lock Command
     document.getElementById("btnLock").addEventListener("click", () => {
-      update(ref(db, 'child_device'), { lock_screen: true })
-        .then(() => showMsg("✅ फोन लॉक कमांड पाठवली आहे!"));
+      update(ref(db, 'child_device'), { lock_screen: true }).then(() => alert("Lock Signal Sent!"));
     });
 
-    // Ring Command
     document.getElementById("btnRing").addEventListener("click", () => {
-      update(ref(db, 'child_device'), { ring_phone: true })
-        .then(() => showMsg("🔔 सायरन कमांड पाठवली आहे! १० सेकंद रिंग वाजेल."));
+      update(ref(db, 'child_device'), { ring_phone: true }).then(() => alert("Ring Signal Sent!"));
     });
 
-    // Realtime Listener
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById("loginSection").classList.add("hidden");
@@ -129,41 +115,17 @@
         onValue(ref(db, 'child_device'), (snap) => {
           const data = snap.val();
           if (!data) return;
-
-          // १. शेवटचे ऑनलाईन
           if (data.last_seen) document.getElementById("lastSeen").innerText = data.last_seen;
-
-          // २. बॅटरी आणि चार्जिंग
-          if (data.battery !== undefined) {
-            const chargeText = data.charging ? " ⚡ (चार्जिंग चालू)" : "";
-            document.getElementById("batteryStatus").innerText = data.battery + "%" + chargeText;
-          }
-
-          // ३. नेटवर्क आणि साउंड
+          if (data.battery !== undefined) document.getElementById("batteryStatus").innerText = data.battery + "%" + (data.charging ? " ⚡" : "");
           if (data.network) document.getElementById("networkStatus").innerText = data.network;
           if (data.sound_mode) document.getElementById("soundStatus").innerText = data.sound_mode;
-
-          // ४. लोकेशन
-          if (data.location && data.location.lat && data.location.lng) {
-            const mapUrl = `https://google.com{data.location.lat},${data.location.lng}`;
-            document.getElementById("locationStatus").innerHTML = `<a href="${mapUrl}" target="_blank" class="map-link">Google Maps वर पहा ↗</a>`;
-          }
-
-          // ५. App Usage
-          const usageBox = document.getElementById("usageBox");
+          if (data.location) document.getElementById("locationStatus").innerHTML = `<a href="https://google.com{data.location.lat},${data.location.lng}" target="_blank" style="color:#4fc3f7;">Google Maps ↗</a>`;
           if (data.app_usage) {
-            let html = "";
-            for (const [appName, timeUsed] of Object.entries(data.app_usage)) {
-              html += `<div class="status-row"><span>${appName.replace(/_/g, ".")}</span><b>${timeUsed}</b></div>`;
-            }
-            usageBox.innerHTML = html;
+            document.getElementById("usageBox").innerHTML = Object.entries(data.app_usage).map(([k, v]) => `<div class="status-row"><span>${k.replace(/_/g, ".")}</span><b>${v}</b></div>`).join("");
           }
-
-          // ६. Installed Apps
-          const installedBox = document.getElementById("installedBox");
-          if (data.installed_apps && Array.isArray(data.installed_apps)) {
+          if (data.installed_apps) {
             document.getElementById("appCount").innerText = data.installed_apps.length;
-            installedBox.innerHTML = data.installed_apps.map(name => `<span class="badge">${name}</span>`).join("");
+            document.getElementById("installedBox").innerHTML = data.installed_apps.map(n => `<span class="badge">${n}</span>`).join("");
           }
         });
       } else {
